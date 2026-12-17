@@ -1,9 +1,9 @@
 # PHIẾU NỘP BÀI – HACKATHON 01 (150 PHÚT)
 
 - **Mã đề:** 01
-- **Họ và tên:** *(Sinh viên tự điền trước khi nộp)*
-- **Lớp:** *(Sinh viên tự điền trước khi nộp)*
-- **Link repository GitHub:** *(Sinh viên tự điền trước khi nộp)*
+- **Họ và tên:** *Đỗ Đức Mạnh*
+- **Lớp:** *HN-KS24-CNTT2*
+- **Link repository GitHub:** https://github.com/domanh09012006/CNTT2_AIDD_Session09_HKT-TEST
 - **Hệ điều hành:** Windows 11 (x64, PowerShell 5.1)
 - **Phiên bản Java, Gradle, Node:** Java `17.0.12` (Oracle GraalVM 17.0.12+8.1), Gradle `8.10.2`, Node.js `v26.13.1`, npm `11.20.0`, MySQL Community Server `26.7.0`
 
@@ -346,4 +346,3 @@ dc5efa5 chore: initial PawCare starter kit
 
 ### 6.4. Hạn chế và lưu ý môi trường
 - Máy cục bộ đang chạy một instance MySQL trên cổng `3306` có mật khẩu riêng; để tuân thủ tuyệt đối quy tắc không đọc `.env` và không đụng dữ liệu người dùng, toàn bộ quá trình chạy thật và kiểm thử tích hợp được thực hiện trên instance MySQL Community Server `26.7.0` cách ly ở cổng `3307`. Khi chạy bằng `.env` cá nhân ở cổng `3306`, chỉ cần nạp `pawcare-clinic/database/init.sql` vào DB cấu hình của máy.
-- Thông tin cá nhân sinh viên (`Họ và tên`, `Lớp`, `Link repository GitHub`) được giữ trống để người nộp bài tự điền chính xác trước khi đẩy lên GitHub.
