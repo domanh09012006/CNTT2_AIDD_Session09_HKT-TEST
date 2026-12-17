@@ -27,6 +27,10 @@ public class StayTransactionService {
   private static final int MAX_RESCHEDULE_COUNT = 2;
   private static final BigDecimal RATE_15_PERCENT = new BigDecimal("0.15");
   private static final BigDecimal RATE_30_PERCENT = new BigDecimal("0.30");
+  private static final BigDecimal RATE_10_PERCENT = new BigDecimal("0.10");
+  private static final int MAX_LOYALTY_DISCOUNT = 100_000;
+  private static final int MIN_NIGHTS_FOR_PAW10 = 2;
+  private static final String LOYALTY_CODE_PAW10 = "PAW10";
 
   private final StayRepository stayRepository;
   private final RescheduleLogRepository rescheduleLogRepository;
@@ -167,8 +171,57 @@ public class StayTransactionService {
   }
 
   @Transactional
+  public StayResponse completeStayTransactional(Long id, String rawLoyaltyCode) {
+    Stay stay =
+        stayRepository
+            .findByIdForUpdate(id)
+            .orElseThrow(
+                () ->
+                    new ApiException(
+                        HttpStatus.NOT_FOUND, "Không tìm thấy đơn lưu trú #" + id + "."));
+
+    if (stay.getStatus() != StayStatus.BOOKED) {
+      throw new ApiException(
+          HttpStatus.CONFLICT,
+          "Chỉ có thể hoàn tất đơn đang ở trạng thái BOOKED (trạng thái hiện tại: "
+              + stay.getStatus()
+              + ").");
+    }
+
+    int discount = calculateDiscount(stay, rawLoyaltyCode);
+    int finalAmount = stay.getTotalPrice() + stay.getTotalFee() - discount;
+
+    stay.setDiscount(discount);
+    stay.setFinalAmount(finalAmount);
+    stay.setStatus(StayStatus.COMPLETED);
+    return StayResponse.from(stayRepository.save(stay));
+  }
+
+  @Transactional
   public void backfillCompletedFinalAmount() {
     stayRepository.backfillCompletedFinalAmount();
+  }
+
+  private int calculateDiscount(Stay stay, String rawLoyaltyCode) {
+    String normalized = rawLoyaltyCode == null ? "" : rawLoyaltyCode.trim();
+    if (normalized.isEmpty()) {
+      return 0;
+    }
+    if (!LOYALTY_CODE_PAW10.equals(normalized)) {
+      throw new ApiException(
+          HttpStatus.BAD_REQUEST, "Mã ưu đãi không hợp lệ. Chỉ hỗ trợ mã PAW10.");
+    }
+    if (stay.getNights() < MIN_NIGHTS_FOR_PAW10) {
+      throw new ApiException(
+          HttpStatus.BAD_REQUEST,
+          "Mã ưu đãi PAW10 chỉ áp dụng cho đơn từ " + MIN_NIGHTS_FOR_PAW10 + " đêm trở lên.");
+    }
+    int rawDiscount =
+        BigDecimal.valueOf(stay.getTotalPrice())
+            .multiply(RATE_10_PERCENT)
+            .setScale(0, RoundingMode.HALF_UP)
+            .intValueExact();
+    return Math.min(rawDiscount, MAX_LOYALTY_DISCOUNT);
   }
 
   private int calculateRescheduleFee(int totalPrice, long daysNotice) {

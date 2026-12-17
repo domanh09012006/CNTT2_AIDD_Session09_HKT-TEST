@@ -100,9 +100,9 @@ Kế hoạch chia nhỏ từng giai đoạn độc lập, có tệp thay đổi 
 - **Cách kiểm chứng:** `gradle test` pass 100%.
 - **Điều kiện hoàn thành:** Pass test Vấn đề 1–3 và commit `feat: implement checkout loyalty discounts and daily reports`.
 - **Tiến độ:**
-  - [ ] Cài đặt API hoàn tất đơn và mã `PAW10`
-  - [ ] Cài đặt API báo cáo ngày
-  - [ ] Chạy test Vấn đề 3 và commit
+  - [x] Cài đặt API hoàn tất đơn và mã `PAW10`
+  - [x] Cài đặt API báo cáo ngày
+  - [x] Chạy test Vấn đề 3 và commit
 
 ---
 

@@ -1,6 +1,7 @@
 package com.pawcare.service;
 
 import com.pawcare.config.ClinicClock;
+import com.pawcare.dto.CompleteStayRequest;
 import com.pawcare.dto.CreateStayRequest;
 import com.pawcare.dto.RescheduleHistoryResponse;
 import com.pawcare.dto.RescheduleRequest;
@@ -127,6 +128,11 @@ public class StayService {
     return rescheduleLogRepository.findByStayIdOrderByIdAsc(id).stream()
         .map(RescheduleHistoryResponse::from)
         .toList();
+  }
+
+  public StayResponse completeStay(Long id, CompleteStayRequest request) {
+    String loyaltyCode = request == null ? null : request.getLoyaltyCode();
+    return transactionService.completeStayTransactional(id, loyaltyCode);
   }
 
   private String normalizeOptionalSearch(String rawPetName) {
