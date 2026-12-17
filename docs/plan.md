@@ -118,8 +118,8 @@ Kế hoạch chia nhỏ từng giai đoạn độc lập, có tệp thay đổi 
 - **Cách kiểm chứng:** `npm run build` thành công không cảnh báo/lỗi.
 - **Điều kiện hoàn thành:** Build Frontend thành công và commit `feat: integrate React dashboard with PawCare REST APIs`.
 - **Tiến độ:**
-  - [ ] Cài đặt dependency và xây dựng component React
-  - [ ] Build kiểm tra `npm run build` và commit
+  - [x] Cài đặt dependency và xây dựng component React
+  - [x] Build kiểm tra `npm run build` và commit
 
 ---
 
