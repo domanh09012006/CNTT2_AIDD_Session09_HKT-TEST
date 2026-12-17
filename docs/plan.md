@@ -132,8 +132,8 @@ Kế hoạch chia nhỏ từng giai đoạn độc lập, có tệp thay đổi 
 - **Cách kiểm chứng:** Kiểm tra `git diff <root> -- sample-agent.diff` rỗng.
 - **Điều kiện hoàn thành:** Có đủ 3 lỗi chuẩn xác và đã commit.
 - **Tiến độ:**
-  - [ ] Phân tích chi tiết 3 lỗi vào `submission.md`
-  - [ ] Commit phân tích Vấn đề 4
+  - [x] Phân tích chi tiết 3 lỗi vào `submission.md`
+  - [x] Commit phân tích Vấn đề 4
 
 ---
 
