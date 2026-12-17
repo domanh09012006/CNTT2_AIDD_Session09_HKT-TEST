@@ -2,10 +2,15 @@ package com.pawcare.service;
 
 import com.pawcare.config.ClinicClock;
 import com.pawcare.dto.CreateStayRequest;
+import com.pawcare.dto.RescheduleHistoryResponse;
+import com.pawcare.dto.RescheduleRequest;
+import com.pawcare.dto.RescheduleResponse;
 import com.pawcare.dto.StayResponse;
 import com.pawcare.entity.KennelType;
+import com.pawcare.entity.Stay;
 import com.pawcare.entity.StayStatus;
 import com.pawcare.exception.ApiException;
+import com.pawcare.repository.RescheduleLogRepository;
 import com.pawcare.repository.StayRepository;
 import com.pawcare.validation.DateValidator;
 import java.time.LocalDate;
@@ -25,16 +30,19 @@ public class StayService {
   private static final int MAX_NIGHTS = 30;
 
   private final StayRepository stayRepository;
+  private final RescheduleLogRepository rescheduleLogRepository;
   private final StayTransactionService transactionService;
   private final CapacityLockManager capacityLockManager;
   private final ClinicClock clinicClock;
 
   public StayService(
       StayRepository stayRepository,
+      RescheduleLogRepository rescheduleLogRepository,
       StayTransactionService transactionService,
       CapacityLockManager capacityLockManager,
       ClinicClock clinicClock) {
     this.stayRepository = stayRepository;
+    this.rescheduleLogRepository = rescheduleLogRepository;
     this.transactionService = transactionService;
     this.capacityLockManager = capacityLockManager;
     this.clinicClock = clinicClock;
@@ -81,6 +89,44 @@ public class StayService {
 
   public StayResponse cancelStay(Long id) {
     return transactionService.cancelStayTransactional(id);
+  }
+
+  public RescheduleResponse rescheduleStay(Long id, RescheduleRequest request) {
+    if (request == null) {
+      throw new ApiException(HttpStatus.BAD_REQUEST, "Dữ liệu đổi lịch không được để trống.");
+    }
+
+    LocalDate today = clinicClock.today();
+    LocalDate newCheckInDate =
+        DateValidator.parseStrictDate(request.getNewCheckInDate(), "Ngày nhận chuồng mới");
+    if (newCheckInDate.isBefore(today)) {
+      throw new ApiException(
+          HttpStatus.BAD_REQUEST,
+          "Ngày nhận chuồng mới không được trước ngày hệ thống (" + clinicClock.todayIso() + ").");
+    }
+
+    Stay existing =
+        stayRepository
+            .findById(id)
+            .orElseThrow(
+                () ->
+                    new ApiException(
+                        HttpStatus.NOT_FOUND, "Không tìm thấy đơn lưu trú #" + id + "."));
+
+    return capacityLockManager.executeWithSlotLock(
+        newCheckInDate,
+        existing.getKennelType(),
+        () -> transactionService.rescheduleStayTransactional(id, newCheckInDate, today));
+  }
+
+  @Transactional(readOnly = true)
+  public List<RescheduleHistoryResponse> getRescheduleHistory(Long id) {
+    if (!stayRepository.existsById(id)) {
+      throw new ApiException(HttpStatus.NOT_FOUND, "Không tìm thấy đơn lưu trú #" + id + ".");
+    }
+    return rescheduleLogRepository.findByStayIdOrderByIdAsc(id).stream()
+        .map(RescheduleHistoryResponse::from)
+        .toList();
   }
 
   private String normalizeOptionalSearch(String rawPetName) {

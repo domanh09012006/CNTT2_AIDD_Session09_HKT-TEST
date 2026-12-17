@@ -1,6 +1,9 @@
 package com.pawcare.controller;
 
 import com.pawcare.dto.CreateStayRequest;
+import com.pawcare.dto.RescheduleHistoryResponse;
+import com.pawcare.dto.RescheduleRequest;
+import com.pawcare.dto.RescheduleResponse;
 import com.pawcare.dto.StayResponse;
 import com.pawcare.service.StayService;
 import java.util.List;
@@ -16,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST endpoints for managing boarding stays.
+ * REST endpoints for managing boarding stays and reschedule history.
  */
 @RestController
 @RequestMapping("/api/stays")
@@ -43,5 +46,16 @@ public class StayController {
   @PatchMapping("/{id}/cancel")
   public StayResponse cancelStay(@PathVariable("id") Long id) {
     return stayService.cancelStay(id);
+  }
+
+  @PatchMapping("/{id}/reschedule")
+  public RescheduleResponse rescheduleStay(
+      @PathVariable("id") Long id, @RequestBody(required = false) RescheduleRequest request) {
+    return stayService.rescheduleStay(id, request);
+  }
+
+  @GetMapping("/{id}/history")
+  public List<RescheduleHistoryResponse> getRescheduleHistory(@PathVariable("id") Long id) {
+    return stayService.getRescheduleHistory(id);
   }
 }

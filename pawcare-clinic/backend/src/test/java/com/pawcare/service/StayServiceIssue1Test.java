@@ -17,6 +17,7 @@ import com.pawcare.entity.KennelType;
 import com.pawcare.entity.Stay;
 import com.pawcare.entity.StayStatus;
 import com.pawcare.exception.ApiException;
+import com.pawcare.repository.RescheduleLogRepository;
 import com.pawcare.repository.StayRepository;
 import java.time.LocalDate;
 import java.util.List;
@@ -27,16 +28,19 @@ import org.springframework.http.HttpStatus;
 
 class StayServiceIssue1Test {
   private StayRepository stayRepository;
+  private RescheduleLogRepository rescheduleLogRepository;
   private StayTransactionService transactionService;
   private StayService stayService;
 
   @BeforeEach
   void setUp() {
     stayRepository = mock(StayRepository.class);
-    transactionService = new StayTransactionService(stayRepository);
+    rescheduleLogRepository = mock(RescheduleLogRepository.class);
+    transactionService = new StayTransactionService(stayRepository, rescheduleLogRepository);
     stayService =
         new StayService(
             stayRepository,
+            rescheduleLogRepository,
             transactionService,
             new CapacityLockManager(),
             new ClinicClock("2026-12-20"));

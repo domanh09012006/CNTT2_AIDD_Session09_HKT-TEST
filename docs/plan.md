@@ -81,8 +81,8 @@ Kế hoạch chia nhỏ từng giai đoạn độc lập, có tệp thay đổi 
 - **Cách kiểm chứng:** `gradle test` pass 100%.
 - **Điều kiện hoàn thành:** Pass toàn bộ test Vấn đề 1 + 2 và commit `feat: implement rescheduling fees and persistent history`.
 - **Tiến độ:**
-  - [ ] Cài đặt API đổi lịch và lịch sử đổi lịch
-  - [ ] Chạy test Vấn đề 2 và commit
+  - [x] Cài đặt API đổi lịch và lịch sử đổi lịch
+  - [x] Chạy test Vấn đề 2 và commit
 
 ---
 
