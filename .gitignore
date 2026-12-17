@@ -1,0 +1,15 @@
+.env
+**/.env
+build/
+.gradle/
+**/build/
+**/.gradle/
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.log
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
