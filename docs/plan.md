@@ -149,10 +149,10 @@ Kế hoạch chia nhỏ từng giai đoạn độc lập, có tệp thay đổi 
 - **Cách kiểm chứng:** 100% test case thực tế PASS và có log thực tế lưu lại.
 - **Điều kiện hoàn thành:** Toàn bộ automated test, build, API test và browser test PASS.
 - **Tiến độ:**
-  - [ ] Viết và chạy MySQL Integration Test + `gradle build`
-  - [ ] Chạy kiểm thử API toàn diện + đối chiếu MySQL
-  - [ ] Kiểm thử giao diện trực tiếp trên trình duyệt
-  - [ ] Commit test suite
+  - [x] Viết và chạy MySQL Integration Test + `gradle build`
+  - [x] Chạy kiểm thử API toàn diện + đối chiếu MySQL
+  - [x] Kiểm thử giao diện trực tiếp trên trình duyệt
+  - [x] Commit test suite
 
 ---
 
