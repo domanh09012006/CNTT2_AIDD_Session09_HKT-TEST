@@ -168,6 +168,6 @@ Kế hoạch chia nhỏ từng giai đoạn độc lập, có tệp thay đổi 
 - **Cách kiểm chứng:** `git status` sạch, `git diff --check` không lỗi, `git log --oneline` đầy đủ.
 - **Điều kiện hoàn thành:** Sẵn sàng chấm điểm theo toàn bộ rubric 100 điểm.
 - **Tiến độ:**
-  - [ ] Cập nhật `docs/api.md` và `docs/plan.md`
-  - [ ] Tạo `README.md` và hoàn thiện `submission.md`
-  - [ ] Rà soát Git cuối và commit bàn giao
+  - [x] Cập nhật `docs/api.md` và `docs/plan.md`
+  - [x] Tạo `README.md` và hoàn thiện `submission.md`
+  - [x] Rà soát Git cuối và commit bàn giao
