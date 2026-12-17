@@ -61,9 +61,9 @@ Kế hoạch chia nhỏ từng giai đoạn độc lập, có tệp thay đổi 
 - **Cách kiểm chứng:** `gradle test` pass 100%, kiểm tra định dạng lỗi `{"error": "..."}`.
 - **Điều kiện hoàn thành:** Toàn bộ test Vấn đề 1 pass và đã commit `feat: implement stay management search creation and cancellation`.
 - **Tiến độ:**
-  - [ ] Cập nhật `init.sql` và tạo `migration.sql`
-  - [ ] Xây dựng nền tảng Backend + Vấn đề 1
-  - [ ] Chạy test Vấn đề 1 và commit
+  - [x] Cập nhật `init.sql` và tạo `migration.sql`
+  - [x] Xây dựng nền tảng Backend + Vấn đề 1
+  - [x] Chạy test Vấn đề 1 và commit
 
 ---
 
